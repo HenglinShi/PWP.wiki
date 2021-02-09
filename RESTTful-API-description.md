@@ -182,7 +182,7 @@ Each <strong>User</strong> will have one and only one <strong>Account</strong> a
 
 
 
-![EntityRelation](C:\Users\MVGuser\Desktop\Course\EntityRelation.png)
+![EntityRelation](EntityRelation.png)
 
 
 
