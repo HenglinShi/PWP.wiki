@@ -109,14 +109,57 @@ You can get a maximum of <strong>3.25</strong> points after completing this sect
 
 :pencil2: *The table can have the following structure*
 
+<ol>
+<li>Account</li>
+
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+|id|Int|||Unique|Primary key| 
+|name|String|||Unqiue|| 
+|email|String|Format like: xxx@xxx.xxx||||
+|billing_unit|Float||Tokens for purchasing Jobs|Default=0.0|| 
+|registered_time|DateTime||||| 
+
+
+<li>Job</li>
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|id|Int|||Unique|Primary key| 
+|user_id|String|||Unqiue|Foreign key| 
+|created_time|DateTime||Time the job submitted||| 
+|job_type|String||||| 
+
+
+<li>Transaction</li>
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|id|Int|||Unique|Primary key| 
+|job_id|Int|||Unique|Foreign key| 
+|start_time|DateTime||Time the job started|||
+|finish_time|DateTime||Time the job finnished||| 
+|run_time|DateTime||Job running time by hour||| 
+|unit_price|Float||Time of token comsumed per hour||| 
+|total_price|Float||run_time * unit_price||| 
+
+<li>Result</li>
+
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|id|Int|||Unqiue|Primary key| 
+|transaction_id|Int||Transaction ID the job associated|Unique|Foreign key| 
+|content|String||||| 
+
+</ol>
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
+![Diagram](2.1.png)
 
 ## Database implementation
 ---
