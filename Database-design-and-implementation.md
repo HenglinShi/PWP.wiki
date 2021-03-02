@@ -131,6 +131,10 @@ You can get a maximum of <strong>3.25</strong> points after completing this sect
 |user_id|String|||Unqiue|Foreign key| 
 |created_time|DateTime||Time the job submitted||| 
 |job_type|String||||| 
+|status|String||||| 
+|result_id|String|||Unqiue|Foreign key| 
+|transaction_id |String|||Unqiue|Foerign key| 
+|job_type|String||||| 
 
 
 <li>Transaction</li>
@@ -139,7 +143,6 @@ You can get a maximum of <strong>3.25</strong> points after completing this sect
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |id|Int|||Unique|Primary key| 
-|job_id|Int|||Unique|Foreign key| 
 |start_time|DateTime||Time the job started|||
 |finish_time|DateTime||Time the job finnished||| 
 |run_time|DateTime||Job running time by hour||| 
@@ -153,7 +156,6 @@ You can get a maximum of <strong>3.25</strong> points after completing this sect
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |id|Int|||Unqiue|Primary key| 
-|transaction_id|Int||Transaction ID the job associated|Unique|Foreign key| 
 |content|String||||| 
 
 </ol>
