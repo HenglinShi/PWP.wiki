@@ -161,7 +161,7 @@ You can get a maximum of <strong>3.25</strong> points after completing this sect
 </ol>
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
-![Diagram](2.1.png)
+![Diagram](uploads/new21.png)
 
 ## Database implementation
 ---
