@@ -115,14 +115,21 @@ You can get a maximum of 2.5 points after completing this section.
 
 :pencil2: *This table might serve you as a guide*
 
-|  Resource name       | Resource url | Resource description |
-|:-------------------: |:------------:|:--------------------:|
-|Resource Name 1       |              |                      |
-|Resource Name 2       |              |                      |
+|  Resource name        | Resource url | Resource description |
+|:-------------------:  |:------------|:--------------------:|
+|accounts collection     |/api/accounts/                                          |                      |
+|account item           |/api/accounts/\{account}                                |                      |
+|jobs collection         |/api/jobs/                                              |                      |
+|jobs by account         |/api/accounts/\{account}/jobs/                          |                      |
+|job item               |/api/accounts/\{account}/jobs/\{job}                                |                      |
+|results by job          |/api/accounts/\{account}/jobs/\{job}/results/           |                      |
+|result item            |/api/accounts/\{account}/jobs/\{job}/results/\{result}                       |                      |
+
+
 
 
 :pencil2: *Draw here your state machine diagram*
-
+![API map](uploads/d31.jpg)
 
 
 ## Uniform interface
@@ -161,13 +168,15 @@ ___
 
 :pencil2: *This table might serve you as a guide*
 
-|         | **GET**|**PUT**|**PATCH**|**POST**|**DELETE**|
-|:------: |:------:|:-----:|:-------:|:------:|:--------:|
-|Resource Name 1|||||| 
-|Resource Name 2||||||  
-|Resource Name 3||||||  
-|Resource Name 4|||||| 
-|Resource Name 5||||||  
+|         | Resource url | **GET**|**PUT**|**PATCH**|**POST**|**DELETE**|
+|:------: |:------|:------|:-----|:-------|:------|:--------|
+|accounts collection   |/api/accounts/                                         |gets the list of all accounts  |       | |adds a new account ||
+|account item         |/api/accounts/\{account}                               |gets the object of an account     |edits an account | | |deletes an account | 
+|jobs collection       |/api/jobs/                                             |gets the list of all jobs      |   | |||
+|jobs by account       |/api/accounts/\{account}/jobs/                         |gets the list of all jobs associated with an account  |  ||adds a new job for an account||
+|job item             |/api/accounts/\{account}/jobs/\{job}                   |gets the object of the job    |  edits a job  |||deletes a job|
+|results by job        |/api/accounts/\{account}/jobs/\{job}/results/          |gets the list of all results associated with a job     |  ||adds a new result for the associated job||
+|result item          |/api/accounts/\{account}/jobs/\{job}/results/\{result} |gets the object of the result      | edits a result  |||delets a result|
 
 
 
@@ -294,12 +303,19 @@ You can get a maximum of 8.0 points in this section:
 
 :pencil2: *Write here your text*
 
+Adressibility: Every object in the system can be adressed through a unique identifier. For example account, job, and result can be adressed by unique identifiers.
+
+Uniform interface: All resources will be access and manipulated by restricted methods, i.e. GET, POST, PUT, and DELETE methods.
+
+Connectedness: All resources are connected. For example the account connects to jobs, and a job connects to results.
+
+Statelessness: The server will no store any information about the client, and the client will also not store information abou the sever. At every communication, all required information will be provided to the server, and server will return all information in the response. No other information will be stored in both ends.
 
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Resources Description and API map| Henglin SHI| 2 hours| 
+|Uniform Interface Description|Amine ERRAFA| 1 hour| 
+|API Document on Accounts Collection, Account Item, and Job Collection resources|Amine ERRAFA| 10 hours| 
+|API Document on Jobs by Account, Job Item, Result by Job, and Result Item resources|Henglin SHI| 10 hours| 
